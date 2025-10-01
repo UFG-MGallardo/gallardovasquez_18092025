@@ -69,24 +69,26 @@ class Estudiante{
     }
 
 
-    public function nuevoEstudiante($fechanacimiento, $idgenero){
+    public function nuevoEstudiante($fechanacimiento,$idgenero)
+    {
         if(!empty($idgenero) && !empty($fechanacimiento)){
             $parametros = array(
                 "fecha_nac" => $fechanacimiento,
                 "id_genero" => $idgenero
             );
 
-            $resultado = $this-conexion-run('INSERT INTO estudiante(fecha_nacimiento_estudiante,id_genero)VALUES(:fecha_nac,:id_genero);', $parametros);
+            $resultado = $this->conexion->run('INSERT INTO estudiante(fecha_nacimiento_estudiante, id_Genero)VALUES(:fecha_nac,:id_genero)', $parametros);
             if($this->conexion->n > 0 and $this->conexion->id > 0){
                 $resultado = $this-> obtenerEstudiante($this->conexion->id);
-                $array = array("mensaje"=>"Registros encontrados", "data"=>$resultado["data"]);
-            } else {
-                $array = array("mensaje"=>"Hubo un problema al registrar el estudiante", "data"=>"");
-                return $arrays;
+                $array = array("mensaje"=>"Registros encontrado","data"=>$resultado["data"]);
+                return $array;
+            } else{
+                $array = array("mensaje"=>"Hubo un problema al registrar el estudiante","data"=>"");
+                return $array;
             }
-        } else {
-            $array = array("mensaje"=>"Parametros enviados vacios", "data"=>"");
-            return $arrays;
+        } else{
+            $array = array("mensaje"=>"Parametros enviados vacios","data"=>"");
+            return $array;
         }
     }
 }
